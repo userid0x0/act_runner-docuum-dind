@@ -1,7 +1,7 @@
 ARG GITEA_RUNNER_DIND_IMAGE=gitea-runner-dind
 
 # use these hardcoded versions allow a proper detection by dependabot
-FROM ghcr.io/linuxserver/baseimage-alpine:3.24 AS baseimage-alpine
+FROM ghcr.io/linuxserver/baseimage-alpine:3.25 AS baseimage-alpine
 ARG DOCUUM_VERSION=0.27.3 \
     GITLFS_VERSION=3.8.1
 
