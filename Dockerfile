@@ -5,7 +5,7 @@ FROM ghcr.io/linuxserver/baseimage-alpine:3.24 AS baseimage-alpine
 ARG DOCUUM_VERSION=0.27.3 \
     GITLFS_VERSION=3.8.1
 
-FROM docker.io/gitea/runner:6.1.0-dind AS gitea-runner-dind
+FROM docker.io/gitea/runner:6.2.0-dind AS gitea-runner-dind
 FROM ghcr.io/linuxserver/mods:universal-docker-in-docker-29.10.1-5.8.1 AS docker-in-docker-mod
 
 # ---
