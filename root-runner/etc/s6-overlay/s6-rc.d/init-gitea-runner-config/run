@@ -10,7 +10,7 @@ main () {
   # always create config_latest.template.yml
   # allows to sync a custom config.yaml with the latest template using your preferred diff viewer
   s6-setuidgid abc \
-    bash -c "gitea-runner generate-config > '/config/config_latest.template.yaml'"
+    bash -c "gitea-runner config generate > '/config/config_latest.template.yaml'"
 
   instances=$(get_gitea_runner_instance_count)
 
@@ -38,7 +38,7 @@ main () {
       # `host.workdir_parent` -> if multiple gitea-runner instances are running this shoud be
       #                          a unique path see - https://gitea.com/gitea/runner/issues/1391
       s6-setuidgid abc \
-        bash -c "gitea-runner generate-config \
+        bash -c "gitea-runner config generate \
                  | sed 's|#\s*file:|file:|' \
                  | sed 's|#\s*workdir_parent:|workdir_parent:|' \
                  > '${config_file}'"
