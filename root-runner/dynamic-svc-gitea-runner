@@ -14,7 +14,7 @@ main () {
   if [[ -n "$(/bin/ls -A /etc/s6-overlay/s6-rc.d/svc-gitea-runner_* 2>/dev/null)" ]]; then
     echo "[dynamic-svc-gitea-runner] removing existing secondary gitea-runner services..."
     rm -rf /etc/s6-overlay/s6-rc.d/svc-gitea-runner_*
-    rm /etc/s6-overlay/s6-rc.d/user/contents.d/svc-gitea-runner_*
+    rm /etc/s6-overlay/user-bundles.d/user/contents.d/svc-gitea-runner_*
   fi
 
   [ ! $instance = 1 ] || echo "[dynamic-svc-gitea-runner] no secondary gitea-runner services needed"
@@ -29,10 +29,29 @@ main () {
 
     cp -r /etc/s6-overlay/s6-rc.d/svc-gitea-runner "${path}"
     sed -i "/#\s*THIS_INSTANCE/c\THIS_INSTANCE=${instance}" "${path}/run"
-    touch "/etc/s6-overlay/s6-rc.d/user/contents.d/${name}"
+    touch "/etc/s6-overlay/user-bundles.d/user/contents.d/${name}"
   done
 }
 main
 
 # call linuxserver.io docker-mods framework
-exec /docker-mods
+/docker-mods
+
+# workaround for docker-mods (7th Dec 2026)
+# https://github.com/just-containers/s6-overlay/blob/master/CHANGELOG.md#version-3232
+if [[ -n "$(/bin/ls -A /etc/s6-overlay/s6-rc.d/user/* 2>/dev/null)" ]]; then
+  info "[dynamic-svc-gitea-runner] Apply docker-mods workaround - move /etc/s6-overlay/s6-rc.d/user"
+  mkdir -p /etc/s6-overlay/user-bundles.d/user
+  shopt -s dotglob
+  cp -R /etc/s6-overlay/s6-rc.d/user/* /etc/s6-overlay/user-bundles.d/user
+  shopt -u dotglob
+  rm -rf /etc/s6-overlay/s6-rc.d/user
+fi
+if [[ -n "$(/bin/ls -A /etc/s6-overlay/s6-rc.d/user2/* 2>/dev/null)" ]]; then
+  info "[dynamic-svc-gitea-runner] Apply docker-mods workaround - move /etc/s6-overlay/s6-rc.d/user2"
+  mkdir -p /etc/s6-overlay/user-bundles.d/user2
+  shopt -s dotglob
+  cp -R /etc/s6-overlay/s6-rc.d/user2/* /etc/s6-overlay/user-bundles.d/user2
+  shopt -u dotglob
+  rm -rf /etc/s6-overlay/s6-rc.d/user2
+fi
