@@ -6,7 +6,7 @@ ARG DOCUUM_VERSION=0.27.3 \
     GITLFS_VERSION=3.8.1
 
 FROM docker.io/gitea/runner:6.2.1-dind AS gitea-runner-dind
-FROM ghcr.io/linuxserver/mods:universal-docker-in-docker-29.10.1-5.8.1 AS docker-in-docker-mod
+FROM ghcr.io/linuxserver/mods:universal-docker-in-docker-29.10.2-5.8.1 AS docker-in-docker-mod
 
 # ---
 
